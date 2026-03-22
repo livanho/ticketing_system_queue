@@ -1,0 +1,44 @@
+flowchart TD
+    Start([Start Ticketing System]) --> Config["⚙️ Configure System<br/>num_tickets = 5"]
+    
+    Config --> GenPhase["🎫 GENERATION PHASE"]
+    GenPhase --> GenInit["Initialize Counter<br/>i = 1"]
+    
+    GenInit --> GenCheck{"i ≤ num_tickets?"}
+    GenCheck -->|No| GenEnd["✓ All tickets generated<br/>Queue size: 5"]
+    
+    GenCheck -->|Yes| CreateTicket["🆕 Create Ticket<br/>ticket_number = i<br/>timestamp = now"]
+    CreateTicket --> EnqueueTicket["📥 Add to Queue<br/>queue.put ticket"]
+    
+    EnqueueTicket --> Display1["📢 Display:<br/>Ticket #i generated"]
+    Display1 --> RandomWait1["⏱️ Random Delay<br/>0.5 - 2.0 seconds"]
+    RandomWait1 --> Increment["⬆️ Increment: i++"]
+    Increment --> GenCheck
+    
+    GenEnd --> ProcessPhase["🎫 PROCESSING PHASE"]
+    ProcessPhase --> ProcessInit["Queue ready for processing"]
+    
+    ProcessInit --> ProcessCheck{"Queue not empty?"}
+    ProcessCheck -->|No| ProcessEnd["✓ All tickets served<br/>Total served: 5"]
+    
+    ProcessCheck -->|Yes| Dequeue["📤 Dequeue Ticket<br/>FIFO: First-In-First-Out"]
+    Dequeue --> Serve["🔔 Now Serving:<br/>Display Ticket #<br/>Display Timestamp"]
+    
+    Serve --> RandomWait2["⏱️ Variable Serving Time<br/>1.0 - 3.0 seconds"]
+    RandomWait2 --> Complete["✅ Mark Ticket Complete<br/>Increment served_count"]
+    
+    Complete --> ProcessCheck
+    
+    ProcessEnd --> Summary["📊 Summary:<br/>Tickets Generated: 5<br/>Tickets Served: 5<br/>Status: Success"]
+    
+    Summary --> End(["✓ Simulation Complete"])
+    
+    style Start fill:#90EE90
+    style End fill:#90EE90
+    style GenPhase fill:#FFB6C1
+    style ProcessPhase fill:#87CEEB
+    style GenEnd fill:#FFB6C1
+    style ProcessEnd fill:#87CEEB
+    style Summary fill:#FFD700
+    style EnqueueTicket fill:#DDA0DD
+    style Dequeue fill:#DDA0DD
